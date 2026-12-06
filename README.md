@@ -138,7 +138,3 @@ cd /home/shtroizel/repos/matchmaker
 git pull --rebase
 git submodule update --init --recursive
 ```
-
-## donating to this project
-donations are greatly appreciated, thank you!<br>
-* monero: 4BETuKtvLjkT7VBW85HLJ1XPqhr1TqQj11UmEMnphgG4DzNtSgJmK8b3ZmTudnbbjf7oHfNpCPxDG3BWnmVSCrtrNXMnhyv<br>
