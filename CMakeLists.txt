@@ -15,10 +15,6 @@ if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     endif()
 endif()
 
-if(q)
-    add_definitions(-DQ_ONLY)
-endif()
-
 if(matchmaker_DL STREQUAL "ON")
     add_definitions(-DMM_DYNAMIC_LOADING)
 else()

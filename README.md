@@ -88,12 +88,14 @@ git submodule update --init --recursive
 
 ### building matchmaker
 I recommend using dates for build and install directories, but of course you can name these
-however you like. I also recommend using the "-q" option to not only significantly reduce the compile
-time, but also to reduce diggable's startup time. For a relocatable installation, install both matchmaker
-and diggable into the same location. From within ~/repos/matchmaker (or wherever you cloned
-yours) and adjusting for today's date or whatever convention you prefer, do something like:
+however you like. matchmaker builds a base, the file that lists the datasets and the books a library is
+built from. I recommend the base "q", a small one that holds the Crumbs book, to not only significantly
+reduce the compile time, but also to reduce diggable's startup time ("data_reader/bases/all" builds the
+full library). For a relocatable installation, install both matchmaker and diggable into the same
+location. From within ~/repos/matchmaker (or wherever you cloned yours) and adjusting for today's date or
+whatever convention you prefer, do something like:
 ```
-./scripts/build_and_install.py -b build_2026-12-05 -i ~/diggable_2026-12-05 -q
+./scripts/build_and_install.py --base=data_reader/bases/q -b build_2026-12-05 -i ~/diggable_2026-12-05
 ```
 
 ### clone diggable
@@ -105,14 +107,12 @@ git clone https://github.com/shtroizel/diggable.git
 ### build and install diggable
 For this example we will build in ~/repos/diggable/build_2026-12-05 and install to ~/diggable_2026-12-05.
 Of course change this to whatever you like, but note that diggable must be installed to work properly.
-Running diggable from the build directory is not supported. Also, if you used the -q option when building
-matchmaker (recommended), then make sure you also specify -Dq=1 on your cmake line here (this is not
-deduced from the matchmaker_DIR).
+Running diggable from the build directory is not supported.
 ```
 cd ~/repos/diggable
 mkdir build_2026-12-05
 cd build_2026-12-05
-cmake -DCMAKE_INSTALL_PREFIX=~/diggable_2026-12-05 -DCMAKE_BUILD_TYPE=Release -Dmatchmaker_DIR=~/diggable_2026-12-05/lib/matchmaker_q/cmake -Dq=1 ..
+cmake -DCMAKE_INSTALL_PREFIX=$HOME/diggable_2026-12-05 -DCMAKE_BUILD_TYPE=Release -Dmatchmaker_DIR=$HOME/diggable_2026-12-05/lib/matchmaker/cmake ..
 make install
 ```
 
