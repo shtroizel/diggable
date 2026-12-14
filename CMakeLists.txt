@@ -34,14 +34,42 @@ else()
 endif()
 
 
-include_directories(/usr/include/cairo)
 find_package(FLTK REQUIRED)
+
+include(CheckCXXSourceCompiles)
+set(fltk_headers_source "")
+foreach(header Fl.H Enumerations.H fl_draw.H Fl_Box.H Fl_Double_Window.H Fl_Shared_Image.H Fl_Widget.H)
+    string(APPEND fltk_headers_source "#include <FL/${header}>\n")
+endforeach()
+string(APPEND fltk_headers_source "int main() { return 0; }\n")
+set(CMAKE_REQUIRED_INCLUDES ${FLTK_INCLUDE_DIR})
+set(CMAKE_REQUIRED_QUIET ON)
+check_cxx_source_compiles("${fltk_headers_source}" fltk_headers_compile)
+if(NOT fltk_headers_compile)
+    find_package(PkgConfig)
+    if(PKG_CONFIG_FOUND)
+        pkg_check_modules(cairo QUIET cairo)
+    endif()
+    if(NOT cairo_FOUND)
+        message(FATAL_ERROR "FLTK's headers don't compile alone and pkg-config finds no cairo to add")
+    endif()
+    list(APPEND CMAKE_REQUIRED_INCLUDES ${cairo_INCLUDE_DIRS})
+    check_cxx_source_compiles("${fltk_headers_source}" fltk_headers_compile_with_cairo)
+    if(NOT fltk_headers_compile_with_cairo)
+        message(FATAL_ERROR "FLTK's headers don't compile, alone or with cairo's include directories")
+    endif()
+    message(STATUS "FLTK's headers need cairo's: ${cairo_INCLUDE_DIRS}")
+    set(fltk_cairo_include_dirs ${cairo_INCLUDE_DIRS})
+endif()
+unset(CMAKE_REQUIRED_INCLUDES)
+unset(CMAKE_REQUIRED_QUIET)
 
 
 find_package(Threads REQUIRED)
 
 include_directories(
     ${FLTK_INCLUDE_DIR}
+    ${fltk_cairo_include_dirs}
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
