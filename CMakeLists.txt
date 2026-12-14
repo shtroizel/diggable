@@ -34,6 +34,7 @@ else()
 endif()
 
 
+include_directories(/usr/include/cairo)
 find_package(FLTK REQUIRED)
 
 
