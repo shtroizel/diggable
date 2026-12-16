@@ -1581,7 +1581,11 @@ bool TermViewer::draw_image(std::string const & image_path)
     int draw_x = info_x + ((w() - scaled_w) / 2);
     scaled_image->draw(draw_x, info_y + line_height);
 
+#if FL_API_VERSION >= 10400
     scaled_image->release();
+#else
+    delete scaled_image;
+#endif
     scaled_image = nullptr;
 
     return true;

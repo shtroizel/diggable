@@ -153,7 +153,11 @@ bool MainWindow::draw_image(std::string const & image_path)
     int draw_x = (w() - scaled_w) / 2;
     int draw_y = (h() - scaled_h) / 2;
     scaled_image->draw(draw_x, draw_y);
+#if FL_API_VERSION >= 10400
     scaled_image->release();
+#else
+    delete scaled_image;
+#endif
     scaled_image = nullptr;
 
     return true;
