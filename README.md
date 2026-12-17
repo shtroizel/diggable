@@ -1,6 +1,6 @@
 # diggable-archive
 This repository is at its end and is kept as an archive<br/>
-diggable goes on at https://github.com/shtroizel/diggable, in one repository with the matchmaker library
+diggable goes on at https://github.com/shtroizel/matchmaker, in one repository with the matchmaker library
 and completable<br/>
 What stays here is diggable's history up to December 2026 and its AppImage release 4966-1<br/>
 The pictures and videos of the Crumbs book are at https://github.com/shtroizel/matchmaker-datasets
@@ -68,4 +68,4 @@ useful completion prefixes like, "How", "Who" and "Why" will return different re
 "why". This unfortunate sensitivity is being worked on, and will be addressed in future diggable versions.
 
 ## building from source
-To build diggable, use https://github.com/shtroizel/diggable and follow its README
+To build diggable, use https://github.com/shtroizel/matchmaker and follow its README
