@@ -11,9 +11,9 @@ chmod u+x diggable-4966-1-x86_64.AppImage
 ```
 
 ## Usage
-Despite single-threadedness, diggable is mostly very fast. The exceptions to this are window resizing and
-font size changes, which require a second or two of patience. Also, the initial startup will require at
-least a few seconds and possibly much longer depending on hardware.<br>
+Diggable is mostly very fast. The exceptions to this are window resizing and font size changes, which
+require a second or two of patience. Also, the initial startup will require at least a few seconds and
+possibly much longer depending on hardware.<br>
 
 The interface is divided into 3 main columns. From left to right these are the "Book Viewer", "Term Viewer"
 and "Location Viewer". Diggable is optimized for mouse input but can also be used on a touch screen. Scroll
@@ -22,8 +22,8 @@ scrollbars. Terms can be selected using the left mouse button. Selected terms ar
 the selection and copy buffers. The text of multiple terms can be copied (mainly for use in other programs)
 using right mouse drag. Right-drag text selections are auto-copied to both the selection and copy buffers.
 This is particularly useful for copy/pasting hyperlinks into your browser. Clicking the white input area in
-the top of the Term Viewer will paste selection buffer content into the input area (broken though in
-4966-1, will be fixed for 4966-2 or build from source to get this feature now).<br>
+the top of the Term Viewer will paste selection buffer content into the input area (broken in the appimage
+version).<br>
 
 The white term input area always has keyboard focus. If input has at least 1 char, then the "Completion"
 for the input is shown below the white input area. Use 'Enter' to select the first completion entry or
