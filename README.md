@@ -1,16 +1,18 @@
-# diggable
-diggable provides a graphical interface to the books provided by the matchmaker library<br/>
-Note that matchmaker's book feature is new and that currently only one book is offered<br/>
-For information about matchmaker see https://github.com/shtroizel/matchmaker
+# diggable-archive
+This repository is at its end and is kept as an archive<br/>
+diggable goes on at https://github.com/shtroizel/diggable, in one repository with the matchmaker library
+and completable<br/>
+What stays here is diggable's history up to December 2026 and its AppImage release 4966-1<br/>
+The pictures and videos of the Crumbs book are at https://github.com/shtroizel/matchmaker-datasets
 
-## AppImage releases
+## AppImage release
 The easiest way to get diggable is to download an AppImage release, set the x bit and run it. However,
 AppImage builds will take longer to start than a build done on your own. Startup times for AppImages
 can exceed 1 min (or even a few min) depending on hardware. A self-built diggable will start much faster,
 but will still require more time to start than most programs do - so be patient! To run the AppImage on
 your favorite Linux distro, do:
 ```
-wget https://github.com/shtroizel/diggable/releases/download/4966-1/diggable-4966-1-x86_64.AppImage
+wget https://github.com/shtroizel/diggable-archive/releases/download/4966-1/diggable-4966-1-x86_64.AppImage
 chmod u+x diggable-4966-1-x86_64.AppImage
 ./diggable-4966-1-x86_64.AppImage
 ```
@@ -66,68 +68,4 @@ useful completion prefixes like, "How", "Who" and "Why" will return different re
 "why". This unfortunate sensitivity is being worked on, and will be addressed in future diggable versions.
 
 ## building from source
-First get the dependencies including matchmaker and then clone and build diggable
-
-### dependencies
-The matchmaker library is needed and covered below.  The other dependencies are a c++ compiler, cmake,
-python, and fltk.
-<br/>
-```
-pacman -Sy base-devel cmake python fltk
-```
-
-### clone and initialize matchmaker
-```
-cd
-mkdir repos
-cd repos
-git clone https://github.com/shtroizel/matchmaker.git
-cd matchmaker
-git submodule update --init --recursive
-```
-
-### building matchmaker
-I recommend using dates for build and install directories, but of course you can name these
-however you like. matchmaker builds a base, the file that lists the datasets and the books a library is
-built from. I recommend the base "q", a small one that holds the Crumbs book, to not only significantly
-reduce the compile time, but also to reduce diggable's startup time ("data_reader/bases/all" builds the
-full library). For a relocatable installation, install both matchmaker and diggable into the same
-location. From within ~/repos/matchmaker (or wherever you cloned yours) and adjusting for today's date or
-whatever convention you prefer, do something like:
-```
-./scripts/build_and_install.py --base=data_reader/bases/q -b build_2026-12-05 -i ~/diggable_2026-12-05
-```
-
-### clone diggable
-```
-cd ~/repos
-git clone https://github.com/shtroizel/diggable.git
-```
-
-### build and install diggable
-For this example we will build in ~/repos/diggable/build_2026-12-05 and install to ~/diggable_2026-12-05.
-Of course change this to whatever you like, but note that diggable must be installed to work properly.
-Running diggable from the build directory is not supported.
-```
-cd ~/repos/diggable
-mkdir build_2026-12-05
-cd build_2026-12-05
-cmake -DCMAKE_INSTALL_PREFIX=$HOME/diggable_2026-12-05 -DCMAKE_BUILD_TYPE=Release -Dmatchmaker_DIR=$HOME/diggable_2026-12-05/lib/matchmaker/cmake ..
-make install
-```
-
-### running diggable
-Always run the installed diggable...
-```
-~/diggable_2026-12-05/bin/diggable
-```
-
-### updating diggable
-Remember when pulling changes to matchmaker to also update submodules - for example:
-```
-cd ~/repos/diggable
-git pull --rebase
-cd ~/repos/matchmaker
-git pull --rebase
-git submodule update --init --recursive
-```
+To build diggable, use https://github.com/shtroizel/diggable and follow its README
