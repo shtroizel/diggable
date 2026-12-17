@@ -5,6 +5,7 @@ and completable<br/>
 What stays here is diggable's history up to December 2026 and its AppImage release 4966-1<br/>
 
 ## AppImage release
+```
 wget https://github.com/shtroizel/diggable-archive/releases/download/4966-1/diggable-4966-1-x86_64.AppImage
 chmod u+x diggable-4966-1-x86_64.AppImage
 ./diggable-4966-1-x86_64.AppImage
