@@ -3,15 +3,8 @@ This repository is at its end and is kept as an archive<br/>
 diggable goes on at https://github.com/shtroizel/matchmaker, in one repository with the matchmaker library
 and completable<br/>
 What stays here is diggable's history up to December 2026 and its AppImage release 4966-1<br/>
-The pictures and videos of the Crumbs book are at https://github.com/shtroizel/matchmaker-datasets
 
 ## AppImage release
-The easiest way to get diggable is to download an AppImage release, set the x bit and run it. However,
-AppImage builds will take longer to start than a build done on your own. Startup times for AppImages
-can exceed 1 min (or even a few min) depending on hardware. A self-built diggable will start much faster,
-but will still require more time to start than most programs do - so be patient! To run the AppImage on
-your favorite Linux distro, do:
-```
 wget https://github.com/shtroizel/diggable-archive/releases/download/4966-1/diggable-4966-1-x86_64.AppImage
 chmod u+x diggable-4966-1-x86_64.AppImage
 ./diggable-4966-1-x86_64.AppImage
@@ -66,6 +59,3 @@ completions, only terms that begin with the given criteria are shown - with real
 find results where the middle of a word matches. Also, currently all text is case-sensitive, so typing in
 useful completion prefixes like, "How", "Who" and "Why" will return different results than "how", "who" and
 "why". This unfortunate sensitivity is being worked on, and will be addressed in future diggable versions.
-
-## building from source
-To build diggable, use https://github.com/shtroizel/matchmaker and follow its README
